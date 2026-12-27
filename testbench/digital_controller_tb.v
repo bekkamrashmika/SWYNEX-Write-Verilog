@@ -13,6 +13,8 @@ module digital_controller_tb;
     );
 
     initial begin
+        $dumpfile("evidence/digital_controller.vcd");
+        $dumpvars(0, digital_controller_tb);
         errors = 0;
         // T01-T16 copied in order from supplied practice-data.csv.
         reset_vec    = 16'b1111111100000000;
