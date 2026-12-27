@@ -1,7 +1,7 @@
-# SWYNEX Task 02 — Digital Controller (Simulated)
+# SWYNEX Task 02 — Digital Controller (Xilinx Vivado)
 
 ## Objective
-Implement a small synthesizable Verilog logic module from the supplied fictional practice dataset.
+Implement and simulate a small synthesizable Verilog logic module using the supplied fictional practice dataset.
 
 ## Design
 The controller asserts `output_signal` only when reset is inactive, enable is high, and both data inputs are high:
@@ -15,28 +15,23 @@ Reset is treated as active-high. The design is combinational because the task in
 ## Repository contents
 - `src/digital_controller.v` — synthesizable Verilog module.
 - `testbench/digital_controller_tb.v` — testbench for all 16 supplied rows and two additional edge scenarios.
-- `data/practice-data.csv` — original supplied synthetic input.
+- `data/practice-data.csv` — supplied synthetic input data.
 - `data/data-dictionary.csv` — supplied field dictionary.
-- `data/validation-template.csv` — three required validation scenarios; observed values are pending a real HDL run.
+- `data/validation-template.csv` — three required validation scenarios; fill observed values after running XSim.
 - `data/validation-results.csv` — Boolean reference-model comparison for all 16 supplied rows (not a simulator transcript).
 - `evidence/reference-check.log` — Python reference-model results, explicitly distinguished from HDL simulation.
-- `REPORT.md` — assumptions, decisions, setup, validation status and limitations.
+- `REPORT.md` — assumptions, decisions, Vivado steps, validation status and limitations.
 
-## Run the simulation
-Install Icarus Verilog, then run these commands from the repository root:
-
-```sh
-iverilog -g2005 -Wall -s digital_controller_tb -o sim.vvp src/digital_controller.v testbench/digital_controller_tb.v
-vvp sim.vvp
-```
-
-To save the actual simulator output after running it:
-
-```sh
-vvp sim.vvp > evidence/simulation-output.txt
-```
-
-The expected final line for a successful run is `SUMMARY: PASS (18 cases, 0 failures)`. Do not claim the HDL simulation passed until the actual command output has been captured. Icarus Verilog's official guide documents the compile/run flow: https://steveicarus.github.io/iverilog/usage/getting_started.html
+## Run with Xilinx Vivado (XSim)
+1. Open Vivado and select **Create Project**.
+2. Choose a project name, for example `SWYNEX_Task2`, and a project location.
+3. Select **RTL Project** and optionally tick **Do not specify sources at this time**.
+4. Add `src/digital_controller.v` as a Design Source.
+5. Add `testbench/digital_controller_tb.v` as a Simulation Source. Set `digital_controller_tb` as the simulation top.
+6. If prompted, select any available board/part; this combinational simulation does not depend on a particular FPGA part.
+7. In **Flow Navigator → Simulation**, select **Run Simulation → Run Behavioral Simulation**.
+8. In the Tcl Console, check the transcript for `SUMMARY: PASS (18 cases, 0 failures)`.
+9. Save a screenshot of the waveform and transcript as submission evidence. The testbench also requests a VCD dump at `evidence/digital_controller.vcd`; if XSim cannot create that relative folder, create the folder in the simulation working directory or use Vivado's waveform window to save the waveform.
 
 ## Assumptions and limitations
 1. `reset`, `enable`, `input_a`, and `input_b` are one-bit inputs.
