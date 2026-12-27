@@ -1,5 +1,6 @@
 // SWYNEX VLSI Design Internship - Task 02
-// Combinational digital controller based on supplied synthetic practice data.
+// Simulated combinational digital controller.
+// Active-high reset forces output low.
 module digital_controller (
     input  wire reset,
     input  wire enable,
@@ -7,6 +8,6 @@ module digital_controller (
     input  wire input_b,
     output wire output_signal
 );
-    // Active-high reset forces the output low.
+    // Output is asserted only when reset is inactive and all enables/data are high.
     assign output_signal = (~reset) & enable & input_a & input_b;
 endmodule
