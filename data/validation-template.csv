@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,1,1,PASS,Python reference-model check; see evidence/reference-check.log
+T02,Missing or empty input (input_a defaulted to 0 at interface),0,0,PASS,Documented missing-value policy and Python reference-model check; see evidence/reference-check.log
+T03,Constraint violation (input_a is X/non-binary),X,X,PENDING,Verilog testbench includes this case; capture actual simulator output after running Icarus Verilog
